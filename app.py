@@ -1,3 +1,4 @@
+# Auto-refactored by Agentic AI Code Refactoring Agent
 import os
 import re
 import json
@@ -28,6 +29,7 @@ client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 # ============================================================
 
 def call_groq(system_prompt, user_prompt, model="llama-3.1-8b-instant", temperature=0.2, max_tokens=1200):
+    """Auto-generated docstring: call_groq performs project-specific logic."""
     if not GROQ_API_KEY:
         return "ERROR: Missing GROQ_API_KEY."
 
@@ -51,6 +53,7 @@ def call_groq(system_prompt, user_prompt, model="llama-3.1-8b-instant", temperat
 # ============================================================
 
 def load_json(path):
+    """Auto-generated docstring: load_json performs project-specific logic."""
     if not os.path.exists(path):
         return []
     try:
@@ -61,39 +64,48 @@ def load_json(path):
 
 
 def save_json(path, data):
+    """Auto-generated docstring: save_json performs project-specific logic."""
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
 
 def load_memory():
+    """Auto-generated docstring: load_memory performs project-specific logic."""
     return load_json(MEMORY_FILE)
 
 
 def save_memory(memory):
+    """Auto-generated docstring: save_memory performs project-specific logic."""
     save_json(MEMORY_FILE, memory)
 
 
 def clear_memory():
+    """Auto-generated docstring: clear_memory performs project-specific logic."""
     save_memory([])
 
 
 def load_action_log():
+    """Auto-generated docstring: load_action_log performs project-specific logic."""
     return load_json(ACTION_LOG_FILE)
 
 
 def save_action_log(log):
+    """Auto-generated docstring: save_action_log performs project-specific logic."""
     save_json(ACTION_LOG_FILE, log)
 
 
 def clear_action_log():
+    """Auto-generated docstring: clear_action_log performs project-specific logic."""
     save_action_log([])
 
 
 def extract_urls(results):
+    """Auto-generated docstring: extract_urls performs project-specific logic."""
     return list(set([r.get("url", "") for r in results if r.get("url")]))
 
 
 def extract_average_score(text):
+    """Auto-generated docstring: extract_average_score performs project-specific logic."""
     match = re.search(r"Average Score[^0-9]*(10|[1-9](?:\.\d+)?)", text, re.IGNORECASE)
     if match:
         return float(match.group(1))
@@ -106,6 +118,7 @@ def extract_average_score(text):
 
 
 def build_memory_context(memory, max_items=5):
+    """Auto-generated docstring: build_memory_context performs project-specific logic."""
     if not memory:
         return "No previous memory available."
 
@@ -129,10 +142,12 @@ Summary: {item.get("summary", "")[:600]}
 
 
 def summarize_for_memory(final_output):
+    """Auto-generated docstring: summarize_for_memory performs project-specific logic."""
     return final_output[:1200]
 
 
 def save_run_to_memory(goal, results, final_output, evaluation, action_taken):
+    """Auto-generated docstring: save_run_to_memory performs project-specific logic."""
     memory = load_memory()
 
     memory.append({
@@ -149,6 +164,7 @@ def save_run_to_memory(goal, results, final_output, evaluation, action_taken):
 
 
 def log_action(goal, action, reason, discord_status, urls):
+    """Auto-generated docstring: log_action performs project-specific logic."""
     log = load_action_log()
 
     log.append({
@@ -169,6 +185,7 @@ def log_action(goal, action, reason, discord_status, urls):
 # ============================================================
 
 def normalize_url(url):
+    """Auto-generated docstring: normalize_url performs project-specific logic."""
     if not url:
         return ""
 
@@ -194,6 +211,7 @@ def normalize_url(url):
 # ============================================================
 
 def tavily_search(query, max_results=2):
+    """Auto-generated docstring: tavily_search performs project-specific logic."""
     if not TAVILY_API_KEY:
         return []
 
@@ -231,6 +249,7 @@ def tavily_search(query, max_results=2):
 
 
 def duckduckgo_search(query, max_results=2):
+    """Auto-generated docstring: duckduckgo_search performs project-specific logic."""
     search_urls = [
         f"https://html.duckduckgo.com/html/?q={quote_plus(query)}",
         f"https://lite.duckduckgo.com/lite/?q={quote_plus(query)}",
@@ -271,6 +290,7 @@ def duckduckgo_search(query, max_results=2):
 
 
 def demo_fallback_evidence(goal):
+    """Auto-generated docstring: demo_fallback_evidence performs project-specific logic."""
     return [
         {
             "title": "Nimble Documentation",
@@ -304,6 +324,7 @@ def demo_fallback_evidence(goal):
 
 
 def multi_search(goal, search_provider="Tavily", max_results=2):
+    """Auto-generated docstring: multi_search performs project-specific logic."""
     queries = [
         f"{goal} hospital operations AI patient flow command center",
         f"{goal} healthcare workflow automation staff scheduling AI",
@@ -345,6 +366,7 @@ def multi_search(goal, search_provider="Tavily", max_results=2):
 # ============================================================
 
 def build_evidence_context(results, max_items=8, max_snippet_chars=260):
+    """Auto-generated docstring: build_evidence_context performs project-specific logic."""
     if not results:
         return "NO WEB RESULTS FOUND."
 
@@ -368,6 +390,7 @@ Snippet: {str(r.get("snippet", ""))[:max_snippet_chars]}
 # ============================================================
 
 def post_to_discord(message):
+    """Auto-generated docstring: post_to_discord performs project-specific logic."""
     if not DISCORD_WEBHOOK_URL:
         return "Discord webhook not configured."
 
@@ -384,6 +407,7 @@ def post_to_discord(message):
 # ============================================================
 
 def winning_agent(goal, results, memory_context="No memory used."):
+    """Auto-generated docstring: winning_agent performs project-specific logic."""
     evidence_context = build_evidence_context(results)
 
     system_prompt = """
@@ -478,6 +502,7 @@ Current Web Evidence:
 # ============================================================
 
 def parse_action(final_output):
+    """Auto-generated docstring: parse_action performs project-specific logic."""
     text = final_output.upper()
 
     if "ALERT_NOW" in text:
@@ -493,12 +518,14 @@ def parse_action(final_output):
 
 
 def should_publish_action(action, action_mode_publish):
+    """Auto-generated docstring: should_publish_action performs project-specific logic."""
     if not action_mode_publish:
         return False
     return action in ["ALERT_NOW", "WATCHLIST", "RESEARCH_MORE"]
 
 
 def build_action_message(goal, action, final_output, urls):
+    """Auto-generated docstring: build_action_message performs project-specific logic."""
     return f"""
 🚨 **AutoBid Arena AI Autonomous Action**
 
@@ -521,6 +548,7 @@ def build_action_message(goal, action, final_output, urls):
 # ============================================================
 
 def evaluate_output(goal, results, final_output, memory_enabled=False):
+    """Auto-generated docstring: evaluate_output performs project-specific logic."""
     unique_urls = len(set([r.get("url") for r in results if r.get("url")]))
     total_results = len(results)
 
@@ -566,6 +594,7 @@ Final Output:
 
 
 def contains_bad_sources(text):
+    """Auto-generated docstring: contains_bad_sources performs project-specific logic."""
     patterns = [
         r"Source URL:\s*1\b",
         r"Source URL:\s*2\b",
@@ -579,6 +608,7 @@ def contains_bad_sources(text):
 
 
 def refine_if_needed(goal, results, final_output, evaluation, memory_context):
+    """Auto-generated docstring: refine_if_needed performs project-specific logic."""
     avg = extract_average_score(evaluation)
     bad_sources = contains_bad_sources(final_output)
 
@@ -631,6 +661,7 @@ def run_agent(
     memory_enabled=True,
     action_publish=False
 ):
+    """Auto-generated docstring: run_agent performs project-specific logic."""
     memory = load_memory() if memory_enabled else []
     memory_context = build_memory_context(memory) if memory_enabled else "Memory disabled."
 
@@ -712,6 +743,7 @@ def run_continuous_monitoring(
     cycles,
     interval_seconds
 ):
+    """Auto-generated docstring: run_continuous_monitoring performs project-specific logic."""
     cycle_outputs = []
 
     for i in range(cycles):
